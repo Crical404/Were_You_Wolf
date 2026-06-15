@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bb06wwbp0536r"]
+
+[ext_resource type="Theme" uid="uid://ihl6mt55b5bg" path="res://assets/themes/day.tres" id="1_m5mu6"]
+[ext_resource type="Script" uid="uid://ddfo761jt8s72" path="res://scripts/game_state/day.gd" id="2_simr5"]
+[ext_resource type="PackedScene" uid="uid://buw27cwcs8wij" path="res://secnes/utilities/wait_screen.tscn" id="3_hdasg"]
+
+[node name="Day" type="Control" unique_id=701098798 node_paths=PackedStringArray("wait_screen")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_m5mu6")
+script = ExtResource("2_simr5")
+wait_screen = NodePath("WaitScreen")
+
+[node name="BackGround" type="Panel" parent="." unique_id=1438510785]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WaitScreen" parent="." unique_id=1809110434 instance=ExtResource("3_hdasg")]
+layout_mode = 1

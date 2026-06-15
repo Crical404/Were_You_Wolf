@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GameStateRes" format=3 uid="uid://bavuvv0lduled"]
+
+[ext_resource type="Script" uid="uid://go2f6bf5lb87" path="res://scripts/resources_script/game_state_res.gd" id="1_qf3w8"]
+
+[resource]
+script = ExtResource("1_qf3w8")
+metadata/_custom_type_script = "uid://go2f6bf5lb87"

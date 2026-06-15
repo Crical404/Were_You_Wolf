@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://bolysq40sw0m2"]
+
+[ext_resource type="FontFile" uid="uid://cg80pjfks4ea3" path="res://assets/fonts/Super Mindset.ttf" id="1_hbqvh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbqvh"]
+bg_color = Color(0.30861524, 0.3578081, 0.57543135, 1)
+
+[resource]
+default_font = ExtResource("1_hbqvh")
+default_font_size = 46
+Label/constants/line_spacing = -20
+Panel/styles/panel = SubResource("StyleBoxFlat_hbqvh")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_hbqvh")

@@ -1,0 +1,9 @@
+keys,en,my
+ENTER_NAME_LINE_EDIT,Enter Your Name,သင့်နာမည်ကို ဖြည့်ပါ
+NEARBY_TAB,Nearby,အနီးနားရှိ ကစားသူများ
+MANUAL_TAB,Manual,Address ဖြင့် join မည်
+VILLAGER_INTRO,You are a Villager,သင်သည် Villager ဖြစ်သည်
+VILLAGER_DESCRIPTION,Communicate and find the werewolves before they eat you.\n\nYou win when all the werewolves got voted out during day time.,Werewolf များ၏စားခြင်းကိုမခံရခင် နေ့ဘက်တွင်စုံစမ်းစစ်ဆေးပါ။\n\nWerewolf များအားလုံးကိုသိရှိပြီး ရွာပြင်သို့နှင်ထုတ်နိုင်ခဲ့လျှင် သင်နိုင်မည်။
+WEREWOLF_INTRO,You are a Werewolf!,သင်သည် Werewolf ဖြစ်သည်
+WEREWOLF_DESCRIPTION,Eat the villagers secretly at night and don't get caught by others.\n\nYou win when the number of villagers is equal to or less then the number of werewolves.,ညဘက်တွင် Villager များကို လူမသိအောင်စားပါ။\n\nVillagers အရေအတွက်သည် Werewolf အရေအတွက်နှင့် တူ/နည်းလျှင် သင်နိုင်မည်။
+ROOM_LIST,Room List,အခန်းများ

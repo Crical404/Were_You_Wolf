@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://b1v1nbrpjskxw"]
+
+[ext_resource type="Script" uid="uid://boo8narvv2tjf" path="res://scripts/utilities/vote_screen.gd" id="1_cjn1b"]
+[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="1_muwty"]
+[ext_resource type="LabelSettings" uid="uid://c0o2pwtsj5kt8" path="res://assets/themes/paragraph_label_settings.tres" id="2_muwty"]
+
+[node name="VoteScreen" type="HBoxContainer" unique_id=1079203393]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_muwty")
+script = ExtResource("1_cjn1b")
+skipable = false
+
+[node name="Control" type="Control" parent="." unique_id=1853224091]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=814964792]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1360194279]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.06
+
+[node name="VoteLabel" type="Label" parent="VBoxContainer" unique_id=836609222]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+text = "Vote who to eat:"
+label_settings = ExtResource("2_muwty")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control4" type="Control" parent="VBoxContainer" unique_id=2110941300]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.03
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=2098379088]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+horizontal_scroll_mode = 0
+
+[node name="VScrollContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1602500242]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Control3" type="Control" parent="VBoxContainer" unique_id=999287918]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=503807710]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="Control" type="Control" parent="VBoxContainer/ButtonsContainer" unique_id=1124575824]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="SkipBtn" type="Button" parent="VBoxContainer/ButtonsContainer" unique_id=934890579]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skip
+
+"
+
+[node name="Control3" type="Control" parent="VBoxContainer/ButtonsContainer" unique_id=235847250]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="VoteBtn" type="Button" parent="VBoxContainer/ButtonsContainer" unique_id=1684031844]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vote
+
+"
+
+[node name="Control2" type="Control" parent="VBoxContainer/ButtonsContainer" unique_id=1667820750]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="Control2" type="Control" parent="VBoxContainer" unique_id=755439578]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.06
+
+[node name="Control2" type="Control" parent="." unique_id=1969663762]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15

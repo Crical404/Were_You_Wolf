@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://chqqd7u8uj125"]
+
+[ext_resource type="Theme" uid="uid://thvv0k1j7nso" path="res://assets/themes/night.tres" id="1_bvjgr"]
+[ext_resource type="Script" uid="uid://w8s2lyok238f" path="res://scripts/game_state/night.gd" id="1_eel5s"]
+[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="2_p2u31"]
+[ext_resource type="Texture2D" uid="uid://diy7b2s6fnbjh" path="res://icon.svg" id="3_051bj"]
+[ext_resource type="LabelSettings" uid="uid://cfe7a2kmm2nf1" path="res://assets/themes/heading_label_settings.tres" id="4_051bj"]
+[ext_resource type="LabelSettings" uid="uid://c0o2pwtsj5kt8" path="res://assets/themes/paragraph_label_settings.tres" id="6_njf53"]
+[ext_resource type="PackedScene" uid="uid://buw27cwcs8wij" path="res://secnes/utilities/wait_screen.tscn" id="7_2jy0e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bvjgr"]
+font_size = 70
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 0.49019608)
+shadow_offset = Vector2(2, 2.5)
+
+[node name="Night" type="Control" unique_id=71872814 node_paths=PackedStringArray("role_reveal", "intro_label", "role_label", "description", "wait_screen")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bvjgr")
+script = ExtResource("1_eel5s")
+role_reveal = NodePath("RoleReveal")
+intro_label = NodePath("RoleReveal/Reveal/VBoxContainer/RoleLabel")
+role_label = NodePath("RoleReveal/Description/VBoxContainer/Role")
+description = NodePath("RoleReveal/Description/VBoxContainer/DescriptionText")
+wait_screen = NodePath("WaitScreen")
+
+[node name="BackGround" type="Panel" parent="." unique_id=1007154573]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoleReveal" type="Control" parent="." unique_id=1114746485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Reveal" type="HBoxContainer" parent="RoleReveal" unique_id=774008479]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="RoleReveal/Reveal" unique_id=680054310]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RoleReveal/Reveal" unique_id=250840562]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="RoleLabel" type="Label" parent="RoleReveal/Reveal/VBoxContainer" unique_id=1319904868]
+custom_minimum_size = Vector2(800, 100)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+theme = ExtResource("2_p2u31")
+theme_override_font_sizes/font_size = 60
+text = "You are a werewolf!"
+label_settings = SubResource("LabelSettings_bvjgr")
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="RoleReveal/Reveal/VBoxContainer" unique_id=1515920795]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.4
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 130
+
+[node name="TextureRect" type="TextureRect" parent="RoleReveal/Reveal/VBoxContainer/MarginContainer" unique_id=133586325]
+layout_mode = 2
+texture = ExtResource("3_051bj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control2" type="Control" parent="RoleReveal/Reveal" unique_id=354678484]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="Description" type="HBoxContainer" parent="RoleReveal" unique_id=714927434]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="RoleReveal/Description" unique_id=1970356635]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RoleReveal/Description" unique_id=1357013117]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Role" type="Label" parent="RoleReveal/Description/VBoxContainer" unique_id=428624513]
+layout_mode = 2
+text = "Werewolf"
+label_settings = ExtResource("4_051bj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionText" type="Label" parent="RoleReveal/Description/VBoxContainer" unique_id=943349891]
+custom_minimum_size = Vector2(700, 400)
+layout_mode = 2
+text = "Kill the villagers secretly at night and don't get caught by others.
+
+You win when the number of villagers is equal to or less then the number of werewolves."
+label_settings = ExtResource("6_njf53")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control2" type="Control" parent="RoleReveal/Description" unique_id=1371877227]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="WaitScreen" parent="." unique_id=1809110434 instance=ExtResource("7_2jy0e")]
+layout_mode = 1

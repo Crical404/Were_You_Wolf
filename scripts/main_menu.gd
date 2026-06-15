@@ -1,0 +1,73 @@
+class_name Menu extends Node
+
+const NETWORK_PLAYER: PackedScene = preload("uid://0sgy4uiltiu7")
+
+@export var vertical_scroll_container: VBoxContainer
+@export var lobby_scroll_container: ScrollContainer
+@export var menu_layer: CanvasLayer
+@export var lobby_layer: CanvasLayer
+@export var serverlist_layer: CanvasLayer
+@export var host_ip_address_label: Label
+@export var spawner: BasicSpawner
+
+var hbox_containers: Array[HBoxContainer]
+var hori_player_count: int ## the number of players that will fit in lobby horizontally
+
+func _ready() -> void:
+	lobby_scroll_container.child_entered_tree.connect(on_player_entered)
+	Global.host_ip_address.connect(set_host_ip)
+	var network_player := NETWORK_PLAYER.instantiate()
+	lobby_layer.visible = true
+	await get_tree().process_frame
+	hori_player_count = int(lobby_scroll_container.size.x / network_player.custom_minimum_size.x)
+	print("Horizontal_player_count", lobby_scroll_container.size.x, " / ", network_player.custom_minimum_size.x, " = ", hori_player_count)
+	lobby_layer.visible = false
+
+## Runs when player is entered the container tree by multiplayer spawner
+func on_player_entered(player: Control) -> void:
+	print(player.name, " has entered")
+	
+	if !hbox_containers.is_empty() and hbox_containers.back().get_children().size() < hori_player_count:
+		var new_player: PlayerCard = NETWORK_PLAYER.instantiate()
+		new_player.custom_minimum_size.x = lobby_scroll_container.size.x / hori_player_count
+		new_player.name = player.name
+		hbox_containers.back().add_child(new_player)
+	else:
+		var new_hbox: HBoxContainer = HBoxContainer.new()
+		vertical_scroll_container.add_child(new_hbox)
+		hbox_containers.append(new_hbox)
+		var new_player: PlayerCard = NETWORK_PLAYER.instantiate()
+		new_player.custom_minimum_size.x = lobby_scroll_container.size.x / hori_player_count
+		new_player.name = player.name
+		new_hbox.add_child(new_player)
+
+func _on_play_btn_pressed() -> void:
+	if !is_multiplayer_authority(): return
+	Global.main.menu_to_game.rpc()
+
+## Toggle between menu and lobby
+func lobby_menu_toggle() -> void:
+	menu_layer.visible = !menu_layer.visible
+	lobby_layer.visible = !lobby_layer.visible
+	hbox_containers.clear()
+
+## Toggle between menu and serverlist
+func serverlist_menu_toggle() -> void:
+	menu_layer.visible = !menu_layer.visible
+	serverlist_layer.visible = !serverlist_layer.visible
+
+func serverlist_to_lobby() -> void:
+	serverlist_layer.visible = false
+	lobby_layer.visible = true
+
+func _on_line_edit_text_changed(new_text: String) -> void:
+	NetworkHandler.server_name = new_text
+	Global.new_name_submitted.emit(new_text)
+
+func set_host_ip(address: String) -> void:
+	host_ip_address_label.text = address
+
+func _on_show_hide_btn_toggled(toggled_on: bool) -> void:
+	host_ip_address_label.visible = toggled_on
+
+# todo: make a custom node that will make it's parent button to have feedback animations

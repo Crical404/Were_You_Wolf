@@ -1,0 +1,378 @@
+[gd_scene format=3 uid="uid://d4tmtowq44od"]
+
+[ext_resource type="Script" uid="uid://blssxr1yfph2g" path="res://scripts/main_menu.gd" id="1_hti0q"]
+[ext_resource type="Script" uid="uid://d2hf4rigaa66a" path="res://scripts/multiplayer_handler.gd" id="2_roueq"]
+[ext_resource type="Script" uid="uid://cgkqn2ar4dgpx" path="res://scripts/utilities/multiplayer_spawner.gd" id="3_3m58c"]
+[ext_resource type="PackedScene" uid="uid://yccuaydiq71h" path="res://secnes/menu/lobby_player_sync.tscn" id="5_01nua"]
+[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="5_3m58c"]
+[ext_resource type="Texture2D" uid="uid://qhuj5iglmopj" path="res://assets/sprites/look_b.png" id="6_01nua"]
+[ext_resource type="Texture2D" uid="uid://cqjpan6v8kd6n" path="res://assets/sprites/look_c.png" id="7_byee5"]
+[ext_resource type="LabelSettings" uid="uid://c0o2pwtsj5kt8" path="res://assets/themes/paragraph_label_settings.tres" id="8_byee5"]
+[ext_resource type="LabelSettings" uid="uid://cfe7a2kmm2nf1" path="res://assets/themes/heading_label_settings.tres" id="9_ei618"]
+[ext_resource type="StyleBox" uid="uid://dbe4lvcfysbry" path="res://assets/themes/transparent_panel.tres" id="9_o0mil"]
+
+[node name="MainMenuUi" type="Node" unique_id=384359078 node_paths=PackedStringArray("vertical_scroll_container", "lobby_scroll_container", "menu_layer", "lobby_layer", "serverlist_layer", "host_ip_address_label", "spawner")]
+script = ExtResource("1_hti0q")
+vertical_scroll_container = NodePath("LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ScrollContainer/VBoxContainer")
+lobby_scroll_container = NodePath("LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ScrollContainer")
+menu_layer = NodePath("MenuLayer")
+lobby_layer = NodePath("LobbyLayer")
+serverlist_layer = NodePath("ServerListLayer")
+host_ip_address_label = NodePath("LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/IpAddress")
+spawner = NodePath("MultiplayerSpawner")
+
+[node name="MenuLayer" type="CanvasLayer" parent="." unique_id=1029788101]
+
+[node name="Background" type="Panel" parent="MenuLayer" unique_id=1333169479]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_3m58c")
+
+[node name="MultiplayerUI" type="Control" parent="MenuLayer" unique_id=1808355284]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_3m58c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuLayer/MultiplayerUI" unique_id=1692054676]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuLayer/MultiplayerUI/VBoxContainer" unique_id=737850075]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
+
+[node name="LineEdit" type="LineEdit" parent="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer" unique_id=1752111512]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+placeholder_text = "ENTER_NAME_LINE_EDIT"
+alignment = 1
+max_length = 10
+
+[node name="MarginContainer2" type="MarginContainer" parent="MenuLayer/MultiplayerUI/VBoxContainer" unique_id=355015764]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 150
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer2" unique_id=861790591]
+layout_mode = 2
+
+[node name="Host" type="Button" parent="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=1928211349]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Host"
+
+[node name="Control" type="Control" parent="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=650724840]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Join" type="Button" parent="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=384046755]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Join"
+
+[node name="MultiplayerHandler" type="Node" parent="." unique_id=1074361343 node_paths=PackedStringArray("advert_container", "manual_ip_line_edit")]
+script = ExtResource("2_roueq")
+advert_container = NodePath("../ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/NearbyLAN/ServerAdvertContainer")
+manual_ip_line_edit = NodePath("../ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/IpLineEditContainer/IpLineEdit")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=959036624]
+_spawnable_scenes = PackedStringArray("uid://yccuaydiq71h")
+spawn_path = NodePath("../LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ScrollContainer")
+script = ExtResource("3_3m58c")
+network_player = ExtResource("5_01nua")
+in_game = false
+spawn_on_prepared = false
+
+[node name="LobbyLayer" type="CanvasLayer" parent="." unique_id=86671808]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="LobbyLayer" unique_id=712779237]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_3m58c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LobbyLayer/PanelContainer" unique_id=1692951946]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer" unique_id=899239899]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LobbyLayer/PanelContainer/HBoxContainer" unique_id=1682529091]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="Control" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=528075508]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.08
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=842136130]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1596100003]
+layout_mode = 2
+theme_override_constants/margin_bottom = 6
+
+[node name="ShowHideBtn" type="TextureButton" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=924499560]
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("6_01nua")
+texture_pressed = ExtResource("7_byee5")
+
+[node name="Control" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1174769450]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=164037416]
+layout_mode = 2
+size_flags_vertical = 1
+text = "IP Address:"
+label_settings = ExtResource("8_byee5")
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1492175896]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="IpAddress" type="Label" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2028586487]
+visible = false
+layout_mode = 2
+size_flags_vertical = 1
+text = "0.0.0.0"
+label_settings = ExtResource("8_byee5")
+vertical_alignment = 1
+
+[node name="Control4" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1005496127]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=515495334]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ScrollContainer" unique_id=2041441412]
+layout_mode = 2
+alignment = 1
+
+[node name="Control3" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=566317022]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=121733540]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="Control" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ButtonsContainer" unique_id=1894304641]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayBtn" type="Button" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ButtonsContainer" unique_id=1236184747]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start
+"
+
+[node name="Control2" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ButtonsContainer" unique_id=971432906]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control2" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=602020321]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.08
+
+[node name="Control2" type="Control" parent="LobbyLayer/PanelContainer/HBoxContainer" unique_id=1898256182]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="ServerListLayer" type="CanvasLayer" parent="." unique_id=310982062]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="ServerListLayer" unique_id=1945371926]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_3m58c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ServerListLayer/PanelContainer" unique_id=897208396]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer" unique_id=876512466]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ServerListLayer/PanelContainer/HBoxContainer" unique_id=661690260]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1348974787]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.03
+
+[node name="Label" type="Label" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=849321186]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme = ExtResource("5_3m58c")
+text = "ROOM_LIST"
+label_settings = ExtResource("9_ei618")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=277839039]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/tab_separation = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/panel = ExtResource("9_o0mil")
+theme_override_styles/tab_selected = ExtResource("9_o0mil")
+current_tab = 0
+tab_0/title = "NEARBY_TAB"
+tab_1/title = "MANUAL_TAB"
+
+[node name="NearbyLAN" type="ScrollContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer" unique_id=1482895644]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+metadata/_tab_index = 0
+metadata/_tab_name = "NEARBY_TAB"
+
+[node name="ServerAdvertContainer" type="VBoxContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/NearbyLAN" unique_id=991961436]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Manual" type="VBoxContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer" unique_id=1702139279]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "MANUAL_TAB"
+
+[node name="Control" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual" unique_id=1090287677]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="IpLineEditContainer" type="HBoxContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual" unique_id=1895385536]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/IpLineEditContainer" unique_id=771625316]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="IpLineEdit" type="LineEdit" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/IpLineEditContainer" unique_id=1707558082]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter IP Address of the Host"
+
+[node name="Control2" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/IpLineEditContainer" unique_id=1476384818]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Control2" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual" unique_id=1794961455]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="JoinBtnContainer" type="HBoxContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual" unique_id=1132593148]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/JoinBtnContainer" unique_id=646273148]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="JoinBtn" type="Button" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/JoinBtnContainer" unique_id=1627793816]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Join"
+
+[node name="Control2" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/JoinBtnContainer" unique_id=1034295296]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="Control3" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual" unique_id=975083565]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=329507384]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.02
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=227386939]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="Control" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=120275197]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1407506923]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+text = "Back"
+
+[node name="Control2" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=969127068]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control4" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=179066593]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="Control" type="Control" parent="ServerListLayer/PanelContainer/HBoxContainer" unique_id=491921024]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+
+[connection signal="text_changed" from="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer2/VBoxContainer/Host" to="MultiplayerHandler" method="_on_host_pressed"]
+[connection signal="pressed" from="MenuLayer/MultiplayerUI/VBoxContainer/MarginContainer2/VBoxContainer/Join" to="MultiplayerHandler" method="_on_join_pressed"]
+[connection signal="toggled" from="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer/ShowHideBtn" to="." method="_on_show_hide_btn_toggled"]
+[connection signal="pressed" from="LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ButtonsContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
+[connection signal="pressed" from="ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer/Manual/JoinBtnContainer/JoinBtn" to="MultiplayerHandler" method="_on_manual_join"]
