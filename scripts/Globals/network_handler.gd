@@ -11,7 +11,7 @@ const BROADCAST_PORT: int = 4907 ## Broadcast port to advertise the server
 #endregion
 
 #region Game Connection Variables
-var peer: ENetMultiplayerPeer
+var peer: WebSocketMultiplayerPeer
 #endregion
 
 #region Host Brocasting Variables
@@ -43,7 +43,7 @@ func _process(delta) -> void:
 		udp_packet_peer.put_packet(data.to_utf8_buffer())
 
 func start_server() -> Error:
-	peer = ENetMultiplayerPeer.new()
+	peer = WebSocketMultiplayerPeer.new()
 	var error := peer.create_server(PORT)
 	if error != OK:
 		return error
@@ -67,8 +67,10 @@ func prepare_host() -> Error:
 	return OK
 
 func start_client(ip_address: String) -> Error:
-	peer = ENetMultiplayerPeer.new()
-	var error: Error = peer.create_client(ip_address, PORT)
+	peer = WebSocketMultiplayerPeer.new()
+	#var error: Error = peer.create_client(ip_address, PORT) #for ENet
+	var target_url: String = "ws://" + ip_address + ":" + str(PORT)
+	var error: Error = peer.create_client(target_url)
 	if error != OK:
 		return error
 	multiplayer.multiplayer_peer = peer
@@ -79,6 +81,9 @@ func prepare_client() -> Error:
 	var error := udp_packet_peer.bind(BROADCAST_PORT)
 	if error != OK:
 		printerr("Error binding to port")
+		if OS.has_feature("web"):
+			search_for_server = false
+			return OK
 		return error
 	search_for_server = true
 	return OK
