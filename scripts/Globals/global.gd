@@ -24,6 +24,10 @@ signal game_started
 ## Emitted when the player is done doing actions and ready to go to the next stage of the game
 @warning_ignore("unused_signal")
 signal player_ready(id: int)
+
+## Emitted when the dead player is comfirmed to start the day
+@warning_ignore("unused_signal")
+signal start_day
 #endregion
 
 ## Player data types to sync across all players

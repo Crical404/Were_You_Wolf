@@ -9,6 +9,7 @@ const NETWORK_PLAYER: PackedScene = preload("uid://0sgy4uiltiu7")
 @export var serverlist_layer: CanvasLayer
 @export var host_ip_address_label: Label
 @export var spawner: BasicSpawner
+@export var serverlist_tab_container: TabContainer
 
 var hbox_containers: Array[HBoxContainer]
 var hori_player_count: int ## the number of players that will fit in lobby horizontally
@@ -55,6 +56,9 @@ func lobby_menu_toggle() -> void:
 func serverlist_menu_toggle() -> void:
 	menu_layer.visible = !menu_layer.visible
 	serverlist_layer.visible = !serverlist_layer.visible
+	if OS.has_feature("web"):
+		serverlist_tab_container.current_tab = 1
+		serverlist_tab_container.set_tab_disabled(0, true)
 
 func serverlist_to_lobby() -> void:
 	serverlist_layer.visible = false

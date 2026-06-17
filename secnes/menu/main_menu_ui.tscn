@@ -11,7 +11,7 @@
 [ext_resource type="LabelSettings" uid="uid://cfe7a2kmm2nf1" path="res://assets/themes/heading_label_settings.tres" id="9_ei618"]
 [ext_resource type="StyleBox" uid="uid://dbe4lvcfysbry" path="res://assets/themes/transparent_panel.tres" id="9_o0mil"]
 
-[node name="MainMenuUi" type="Node" unique_id=384359078 node_paths=PackedStringArray("vertical_scroll_container", "lobby_scroll_container", "menu_layer", "lobby_layer", "serverlist_layer", "host_ip_address_label", "spawner")]
+[node name="MainMenuUi" type="Node" unique_id=384359078 node_paths=PackedStringArray("vertical_scroll_container", "lobby_scroll_container", "menu_layer", "lobby_layer", "serverlist_layer", "host_ip_address_label", "spawner", "serverlist_tab_container")]
 script = ExtResource("1_hti0q")
 vertical_scroll_container = NodePath("LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ScrollContainer/VBoxContainer")
 lobby_scroll_container = NodePath("LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/ScrollContainer")
@@ -20,6 +20,7 @@ lobby_layer = NodePath("LobbyLayer")
 serverlist_layer = NodePath("ServerListLayer")
 host_ip_address_label = NodePath("LobbyLayer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/IpAddress")
 spawner = NodePath("MultiplayerSpawner")
+serverlist_tab_container = NodePath("ServerListLayer/PanelContainer/HBoxContainer/VBoxContainer/TabContainer")
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=1029788101]
 

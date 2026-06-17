@@ -1,7 +1,7 @@
 class_name Main extends Node
 
 ## The resource between different systems for handling game state
-const GAME_STATE_RES: GameStateRes = preload("uid://bavuvv0lduled")
+var game_state_res: GameStateRes = preload("uid://bavuvv0lduled")
 
 ## The dictionary of player Id currently playing and their data
 @export var player_datas: Dictionary[int, Dictionary]
@@ -115,7 +115,15 @@ func on_player_ready(_id: int) -> void:
 	var prev: GameState = current_game_scene
 	if prev is Night:
 		current_game_scene = await SceneManager.load_scene("uid://bb06wwbp0536r")
+		game_state_res.day_num += 1
+		check_dead_player()
 	elif prev is Day:
 		current_game_scene = await SceneManager.load_scene("uid://chqqd7u8uj125")
 	game_container.add_child(current_game_scene)
 	prev.queue_free()
+
+## Check if there's any dead player before starting day
+func check_dead_player() -> void:
+	if !multiplayer.is_server(): return
+	
+	# NEXT: check if there's any dead player before starting day
