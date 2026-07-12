@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" uid="uid://cg80pjfks4ea3" path="res://assets/fonts/Super Mindset.ttf" id="1_hmwg7"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbqvh"]
-bg_color = Color(0.20861974, 0.24965969, 0.4135724, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmwg7"]
+bg_color = Color(0.19972253, 0.341274, 0.45293605, 1)
 
 [resource]
 default_font = ExtResource("1_hmwg7")
 default_font_size = 46
 Label/constants/line_spacing = -20
-Panel/styles/panel = SubResource("StyleBoxFlat_hbqvh")
+Panel/styles/panel = SubResource("StyleBoxFlat_hmwg7")

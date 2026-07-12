@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" uid="uid://cg80pjfks4ea3" path="res://assets/fonts/Super Mindset.ttf" id="1_tg630"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbqvh"]
-bg_color = Color(0.37593335, 0.43323186, 0.667062, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg630"]
+bg_color = Color(0.370806, 0.5624295, 0.7227253, 1)
 
 [resource]
 default_font = ExtResource("1_tg630")
 default_font_size = 46
 Label/constants/line_spacing = -20
-Panel/styles/panel = SubResource("StyleBoxFlat_hbqvh")
+Panel/styles/panel = SubResource("StyleBoxFlat_tg630")

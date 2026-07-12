@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="Were You Wolf?"
+config/description="A local multiplayer Werewolf game for friends and family."
+config/version="0.3.3"
 run/main_scene="uid://beq23gdiey83n"
-config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
+config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/bg_color=Color(0.11879999, 0.1441, 0.22, 1)
+boot_splash/image="uid://djfhn2owq8w0k"
+config/icon="uid://c4t14kvl2f7ph"
+boot_splash/minimum_display_time=1000
 
 [audio]
 
@@ -28,6 +33,7 @@ SoundManager="*uid://dt1c0ums6xkl2"
 
 [display]
 
+window/size/always_on_top=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
