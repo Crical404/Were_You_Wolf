@@ -2,7 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="1_x5i7t"]
 [ext_resource type="Script" uid="uid://dns1n8wpvujw2" path="res://scripts/utilities/server_advert.gd" id="2_tkjql"]
-[ext_resource type="StyleBox" uid="uid://dbe4lvcfysbry" path="res://assets/themes/transparent_panel.tres" id="3_50f1l"]
 
 [node name="ServerAdvert" type="VBoxContainer" unique_id=1386876167 node_paths=PackedStringArray("button")]
 anchors_preset = 10
@@ -11,19 +10,14 @@ offset_bottom = 84.0
 grow_horizontal = 2
 theme = ExtResource("1_x5i7t")
 script = ExtResource("2_tkjql")
-button = NodePath("PanelContainer/MarginContainer/Button")
+button = NodePath("PanelContainer/Button")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=994740288]
+custom_maximum_size = Vector2(-1, 125)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = ExtResource("3_50f1l")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1632063412]
-layout_mode = 2
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer" unique_id=1052236451]
+[node name="Button" type="Button" parent="PanelContainer" unique_id=1052236451]
 layout_mode = 2
 text = "Server Name"
 flat = true

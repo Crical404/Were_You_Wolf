@@ -3,113 +3,171 @@
 [ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="1_2jyi3"]
 [ext_resource type="Script" uid="uid://b7p3vvgbaw2wc" path="res://scripts/utilities/clickable_player_card.gd" id="2_2lpf6"]
 [ext_resource type="Texture2D" uid="uid://diy7b2s6fnbjh" path="res://icon.svg" id="3_ak0u8"]
+[ext_resource type="Texture2D" uid="uid://3luchp6mxnam" path="res://assets/spritesheets/uipack_rpg_vector.svg" id="3_h64mv"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hx18"]
-bg_color = Color(0.019607844, 0.019607844, 0.078431375, 0.49019608)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u3128"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yg4f"]
-bg_color = Color(0.30980393, 0.35686275, 0.5764706, 0.2509804)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h64mv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.56521994, 0.61789125, 0.81998175, 0.74509805)
+draw_center = false
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.9351618, 0.94517475, 0.97720724, 0.78431374)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+corner_detail = 5
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_jin4l"]
-font_size = 25
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5u0qc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.56521994, 0.61789125, 0.81998175, 0.74509805)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6627451, 0.70980394, 0.87058824, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvosw"]
+atlas = ExtResource("3_h64mv")
+region = Rect2(0, 560, 200, 200)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ouodd"]
+texture = SubResource("AtlasTexture_xvosw")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.83022636, 0.8302264, 0.83022624, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1545"]
+bg_color = Color(0, 0, 0, 0.28627452)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_apsxb"]
+font_size = 22
 shadow_color = Color(0, 0, 0, 0.49019608)
 shadow_offset = Vector2(1, 1.5)
 
 [node name="ClickablePlayerCard" type="Control" unique_id=765667402 node_paths=PackedStringArray("button", "name_label")]
-custom_minimum_size = Vector2(200, 225)
+custom_minimum_size = Vector2(205, 235)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 200.0
-offset_bottom = 224.0
+offset_right = 205.0
+offset_bottom = 235.0
 size_flags_horizontal = 0
+mouse_filter = 2
 theme = ExtResource("1_2jyi3")
 script = ExtResource("2_2lpf6")
-button = NodePath("Button")
-name_label = NodePath("Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer/NameContainer/Name")
+button = NodePath("MarginContainer/Button")
+name_label = NodePath("MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer/NameContainer/Name")
 
-[node name="Button" type="Button" parent="." unique_id=1698397202]
-custom_minimum_size = Vector2(200, 225)
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1931947945]
+custom_minimum_size = Vector2(205, 235)
 layout_mode = 1
-anchors_preset = -1
+offset_right = 214.0
+offset_bottom = 235.0
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1698397202]
+custom_minimum_size = Vector2(205, 235)
+custom_maximum_size = Vector2(200, 220)
+propagate_maximum_size = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u3128")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h64mv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5u0qc")
+toggle_mode = true
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Button" unique_id=1587406637]
+custom_maximum_size = Vector2(200, 220)
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-toggle_mode = true
-flat = true
-metadata/_edit_use_anchors_ = true
-
-[node name="MarginContainer" type="MarginContainer" parent="Button" unique_id=1931947945]
-layout_mode = 1
-offset_right = 200.0
-offset_bottom = 224.0
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="PanelContainer" type="PanelContainer" parent="Button/MarginContainer" unique_id=606296491]
-layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_2hx18")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ouodd")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Button/MarginContainer/PanelContainer" unique_id=381813719]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Button/PanelContainer" unique_id=737982738]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="Button/MarginContainer/PanelContainer/HBoxContainer" unique_id=1645342929]
+[node name="Control" type="Control" parent="MarginContainer/Button/PanelContainer/HBoxContainer" unique_id=210000418]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Button/MarginContainer/PanelContainer/HBoxContainer" unique_id=1484638634]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Button/PanelContainer/HBoxContainer" unique_id=1356933540]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1580582396]
-custom_minimum_size = Vector2(0, 10)
+[node name="Control" type="Control" parent="MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1197899422]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.43
-mouse_filter = 1
+size_flags_stretch_ratio = 0.1
 
-[node name="TextureRect" type="TextureRect" parent="Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=335044059]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer" unique_id=850352764]
 layout_mode = 2
 texture = ExtResource("3_ak0u8")
 
-[node name="Control2" type="Control" parent="Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1533440912]
-custom_minimum_size = Vector2(0, 5)
+[node name="Control2" type="Control" parent="MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer" unique_id=975170612]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.14
-mouse_filter = 1
+size_flags_stretch_ratio = 0.1
 
-[node name="NameContainer" type="PanelContainer" parent="Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=537096135]
+[node name="NameContainer" type="PanelContainer" parent="MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1426457601]
+custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_6yg4f")
+theme_override_styles/panel = SubResource("StyleBoxFlat_v1545")
 
-[node name="Name" type="Label" parent="Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer/NameContainer" unique_id=1920750085]
+[node name="Name" type="Label" parent="MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer/NameContainer" unique_id=507967007]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-text = "Crical"
-label_settings = SubResource("LabelSettings_jin4l")
+text = "Player"
+label_settings = SubResource("LabelSettings_apsxb")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
-[node name="Control3" type="Control" parent="Button/MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1930048594]
-custom_minimum_size = Vector2(0, 10)
+[node name="Control3" type="Control" parent="MarginContainer/Button/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1605362482]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.43
-mouse_filter = 1
+size_flags_stretch_ratio = 0.1
 
-[node name="Control2" type="Control" parent="Button/MarginContainer/PanelContainer/HBoxContainer" unique_id=47009322]
+[node name="Control2" type="Control" parent="MarginContainer/Button/PanelContainer/HBoxContainer" unique_id=520076884]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 1

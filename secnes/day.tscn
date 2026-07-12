@@ -3,8 +3,12 @@
 [ext_resource type="Theme" uid="uid://ihl6mt55b5bg" path="res://assets/themes/day.tres" id="1_m5mu6"]
 [ext_resource type="Script" uid="uid://ddfo761jt8s72" path="res://scripts/game_state/day.gd" id="2_simr5"]
 [ext_resource type="PackedScene" uid="uid://buw27cwcs8wij" path="res://secnes/utilities/wait_screen.tscn" id="3_hdasg"]
+[ext_resource type="PackedScene" uid="uid://b1v1nbrpjskxw" path="res://secnes/utilities/vote_screen.tscn" id="4_simr5"]
+[ext_resource type="LabelSettings" uid="uid://c0o2pwtsj5kt8" path="res://assets/themes/paragraph_label_settings.tres" id="5_hdasg"]
+[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="5_wvnac"]
+[ext_resource type="LabelSettings" uid="uid://cfe7a2kmm2nf1" path="res://assets/themes/heading_label_settings.tres" id="7_4vbmp"]
 
-[node name="Day" type="Control" unique_id=701098798 node_paths=PackedStringArray("wait_screen")]
+[node name="Day" type="Control" unique_id=701098798 node_paths=PackedStringArray("vote_screen", "dead_announce_screen", "dead_announce_label", "dead_player_card_container", "game_over_screen", "game_over_label", "game_over_message", "day_screen", "wait_screen")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,6 +17,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_m5mu6")
 script = ExtResource("2_simr5")
+vote_screen = NodePath("VoteScreen")
+dead_announce_screen = NodePath("DeadPlayersAnnounce")
+dead_announce_label = NodePath("DeadPlayersAnnounce/MarginContainer/PanelContainer/VBoxContainer/Label")
+dead_player_card_container = NodePath("DeadPlayersAnnounce/MarginContainer/PanelContainer/VBoxContainer/PlayerCardContainer")
+game_over_screen = NodePath("GameOverScreen")
+game_over_label = NodePath("GameOverScreen/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Label")
+game_over_message = NodePath("GameOverScreen/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Description")
+day_screen = NodePath("DayScreen")
 wait_screen = NodePath("WaitScreen")
 
 [node name="BackGround" type="Panel" parent="." unique_id=1438510785]
@@ -22,6 +34,140 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="WaitScreen" parent="." unique_id=1809110434 instance=ExtResource("3_hdasg")]
+visible = false
 layout_mode = 1
+mouse_filter = 2
+
+[node name="VoteScreen" parent="." unique_id=1079203393 instance=ExtResource("4_simr5")]
+layout_mode = 1
+vote_label_text = "Vote who to kick out of village:"
+
+[node name="DeadPlayersAnnounce" type="Control" parent="." unique_id=1936158452]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("5_wvnac")
+
+[node name="MarginContainer" type="MarginContainer" parent="DeadPlayersAnnounce" unique_id=958988251]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="DeadPlayersAnnounce/MarginContainer" unique_id=1437715021]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DeadPlayersAnnounce/MarginContainer/PanelContainer" unique_id=1904324880]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="DeadPlayersAnnounce/MarginContainer/PanelContainer/VBoxContainer" unique_id=1399258342]
+layout_mode = 2
+text = "player 1 died last night."
+label_settings = ExtResource("5_hdasg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="DeadPlayersAnnounce/MarginContainer/PanelContainer/VBoxContainer" unique_id=895829214]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="PlayerCardContainer" type="HBoxContainer" parent="DeadPlayersAnnounce/MarginContainer/PanelContainer/VBoxContainer" unique_id=716714139]
+layout_mode = 2
+alignment = 1
+
+[node name="GameOverScreen" type="Control" parent="." unique_id=1367476346]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_wvnac")
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverScreen" unique_id=942136778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="GameOverScreen/CenterContainer" unique_id=416758278]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GameOverScreen/CenterContainer/PanelContainer" unique_id=1560110846]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverScreen/CenterContainer/PanelContainer/MarginContainer" unique_id=2071316029]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="GameOverScreen/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=28075393]
+layout_mode = 2
+text = "You Won!"
+label_settings = ExtResource("7_4vbmp")
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="GameOverScreen/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=70607777]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "fadfasdfsdfasdffafda dsfkaljfkaslfk  klasfkajf "
+label_settings = ExtResource("5_hdasg")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DayScreen" type="Control" parent="." unique_id=814936300]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_wvnac")
+
+[node name="MarginContainer" type="MarginContainer" parent="DayScreen" unique_id=1092253261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 200
+
+[node name="PanelContainer" type="PanelContainer" parent="DayScreen/MarginContainer" unique_id=195187143]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DayScreen/MarginContainer/PanelContainer" unique_id=2011628288]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="DayScreen/MarginContainer/PanelContainer/VBoxContainer" unique_id=287848229]
+layout_mode = 2
+text = "It's Day!"
+label_settings = ExtResource("5_hdasg")
+horizontal_alignment = 1
+vertical_alignment = 1

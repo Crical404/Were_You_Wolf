@@ -12,6 +12,7 @@ func _ready() -> void:
 		Global.game_being_prepared.connect(on_game_prepared, ConnectFlags.CONNECT_ONE_SHOT)
 	else:
 		multiplayer.peer_connected.connect(spawn_player)
+		Global.player_joined_lobby.connect(spawn_player)
 
 func spawn_player(id: int) -> void:
 	if !multiplayer.is_server(): return

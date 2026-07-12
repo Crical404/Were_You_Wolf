@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cp76as5bmf1ox"]
+
+[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="1_kbhn0"]
+[ext_resource type="LabelSettings" uid="uid://c0o2pwtsj5kt8" path="res://assets/themes/paragraph_label_settings.tres" id="2_61n2e"]
+[ext_resource type="Script" uid="uid://ppeyxyollp0p" path="res://scripts/utilities/player_info_screen.gd" id="2_usn6o"]
+
+[node name="PlayerInfo" type="Control" unique_id=1993615612 node_paths=PackedStringArray("info_label", "player_card_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_kbhn0")
+script = ExtResource("2_usn6o")
+info_label = NodePath("MarginContainer/PanelContainer/VBoxContainer/InfoText")
+player_card_container = NodePath("MarginContainer/PanelContainer/VBoxContainer/PlayerCardContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=296305481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=987716539]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=176349869]
+layout_mode = 2
+alignment = 1
+
+[node name="InfoText" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1456055507]
+layout_mode = 2
+text = "He is not on your team"
+label_settings = ExtResource("2_61n2e")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=149585827]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="PlayerCardContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1887294179]
+layout_mode = 2
+alignment = 1

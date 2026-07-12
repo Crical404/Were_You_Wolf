@@ -1,44 +1,61 @@
 [gd_scene format=3 uid="uid://0sgy4uiltiu7"]
 
-[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="1_2hx18"]
-[ext_resource type="Script" uid="uid://bfcss44vaowon" path="res://scripts/utilities/lobby_network_player.gd" id="1_jin4l"]
-[ext_resource type="Texture2D" uid="uid://diy7b2s6fnbjh" path="res://icon.svg" id="1_vxrti"]
-[ext_resource type="StyleBox" uid="uid://dbe4lvcfysbry" path="res://assets/themes/transparent_panel.tres" id="3_hrrd8"]
+[ext_resource type="Theme" uid="uid://bolysq40sw0m2" path="res://assets/themes/menu_ui.tres" id="1_kxmpe"]
+[ext_resource type="Script" uid="uid://bfcss44vaowon" path="res://scripts/utilities/lobby_network_player.gd" id="2_nlcmv"]
+[ext_resource type="Texture2D" uid="uid://3luchp6mxnam" path="res://assets/spritesheets/uipack_rpg_vector.svg" id="3_kxmpe"]
+[ext_resource type="Texture2D" uid="uid://diy7b2s6fnbjh" path="res://icon.svg" id="4_dhd46"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvosw"]
+atlas = ExtResource("3_kxmpe")
+region = Rect2(0, 560, 200, 200)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nlcmv"]
+texture = SubResource("AtlasTexture_xvosw")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.83022636, 0.8302264, 0.83022624, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yg4f"]
-bg_color = Color(0.30980393, 0.35686275, 0.5764706, 0.2509804)
+bg_color = Color(0, 0, 0, 0.28627452)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="LabelSettings" id="LabelSettings_jin4l"]
-font_size = 25
+font_size = 22
 shadow_color = Color(0, 0, 0, 0.49019608)
 shadow_offset = Vector2(1, 1.5)
 
-[node name="LobbyNetworkPlayer" type="Control" unique_id=765667402 node_paths=PackedStringArray("name_label")]
-custom_minimum_size = Vector2(200, 225)
+[node name="PlayerCard" type="Control" unique_id=765667402 node_paths=PackedStringArray("name_label")]
+custom_minimum_size = Vector2(205, 235)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 200.0
-offset_bottom = 224.0
+offset_right = 205.0
+offset_bottom = 235.0
 size_flags_horizontal = 0
-theme = ExtResource("1_2hx18")
-script = ExtResource("1_jin4l")
+theme = ExtResource("1_kxmpe")
+script = ExtResource("2_nlcmv")
 name_label = NodePath("MarginContainer/PanelContainer/HBoxContainer/VBoxContainer/NameContainer/Name")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1931947945]
-custom_minimum_size = Vector2(200, 225)
+custom_minimum_size = Vector2(205, 235)
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 224.0
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=606296491]
+custom_maximum_size = Vector2(200, 220)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("3_hrrd8")
+theme_override_styles/panel = SubResource("StyleBoxTexture_nlcmv")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=381813719]
 layout_mode = 2
@@ -53,39 +70,37 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Control" type="Control" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1580582396]
-custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.43
+size_flags_stretch_ratio = 0.1
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=335044059]
 layout_mode = 2
-texture = ExtResource("1_vxrti")
+texture = ExtResource("4_dhd46")
 
 [node name="Control2" type="Control" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1533440912]
-custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.14
+size_flags_stretch_ratio = 0.1
 
 [node name="NameContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=537096135]
+custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6yg4f")
 
 [node name="Name" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer/NameContainer" unique_id=1920750085]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-text = "Crical"
+text = "Player"
 label_settings = SubResource("LabelSettings_jin4l")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="Control3" type="Control" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1930048594]
-custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.43
+size_flags_stretch_ratio = 0.1
 
 [node name="Control2" type="Control" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=47009322]
 custom_minimum_size = Vector2(10, 0)

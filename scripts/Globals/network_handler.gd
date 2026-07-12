@@ -27,17 +27,16 @@ var search_for_server: bool = false
 
 func _process(delta) -> void:
 	if search_for_server and udp_packet_peer.get_available_packet_count() > 0:
-		#todo: send server inactive signal when any found server is not active for a period of time
 		var server_ip: String = udp_packet_peer.get_packet_ip()
 		var _server_name: String = udp_packet_peer.get_packet().get_string_from_utf8()
 		
 		print("Found server: ", _server_name, " at IP: ", server_ip)
 		Global.server_found.emit(_server_name, server_ip)
 	
-	if !multiplayer.is_server() or !host_in_lobby: return
+	if !host_in_lobby or !multiplayer.is_server(): return
 	# Below is server-only code and only runs when the host is in lobby
 	broadcast_timer += delta
-	if broadcast_timer >= 1.0: # advertise once per second
+	if broadcast_timer >= 0.5: # advertise twice per second
 		broadcast_timer = 0.0
 		var data := server_name
 		udp_packet_peer.put_packet(data.to_utf8_buffer())
@@ -75,6 +74,7 @@ func start_client(ip_address: String) -> Error:
 		return error
 	multiplayer.multiplayer_peer = peer
 	udp_packet_peer.close()
+	search_for_server = false
 	return OK
 
 func prepare_client() -> Error:
@@ -104,6 +104,14 @@ func get_local_ip() -> String:
 
 ## To stop broadcasting when the game starts
 func on_game_started() -> void:
+	stop_broadcasting()
+
+## To stop broadcasting
+func stop_broadcasting() -> void:
 	host_in_lobby = false
 	Global.game_started.disconnect(on_game_started)
-	#todo: prepare host again when the game ended and players get to the lobby
+
+## To stop searching for server 
+func stop_searching_server() -> void:
+	search_for_server = false
+	udp_packet_peer.close()

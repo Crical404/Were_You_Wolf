@@ -17,11 +17,19 @@ properties/2/replication_mode = 2
 properties/3/path = NodePath("MultiplayerSynchronizer:ready_players")
 properties/3/spawn = true
 properties/3/replication_mode = 2
+properties/4/path = NodePath("MultiplayerSynchronizer:winning_team")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("MultiplayerSynchronizer:winning_ids")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("MultiplayerSynchronizer:doctor_voted_id")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
 [node name="Main" type="Node" unique_id=93305547 node_paths=PackedStringArray("game_container")]
 script = ExtResource("1_2wvny")
 game_container = NodePath("GameContainer")
-roles_in_this_game = Array[int]([0, 0, 1, 0])
 
 [node name="GameContainer" type="Node" parent="." unique_id=827764410]
 
@@ -32,7 +40,7 @@ replication_config = SubResource("SceneReplicationConfig_scd1o")
 script = ExtResource("3_scd1o")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=128675010]
-_spawnable_scenes = PackedStringArray("uid://bb06wwbp0536r", "uid://chqqd7u8uj125", "uid://d4tmtowq44od")
+_spawnable_scenes = PackedStringArray("uid://bb06wwbp0536r", "uid://chqqd7u8uj125")
 spawn_path = NodePath("../GameContainer")
 
 [connection signal="child_entered_tree" from="GameContainer" to="." method="_on_game_container_child_entered_tree"]
