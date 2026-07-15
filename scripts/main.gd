@@ -86,6 +86,7 @@ func sync_player_datas(id: int, data: Dictionary[Global.PlayerDataType, Variant]
 ## Runs when the player set their name with line edit
 func name_set(new_name: String) -> void:
 	player_name = new_name
+	#todo: save the name between sessions and display it in the line edit
 
 ## To go to lobby menu from the game
 @rpc("authority", "call_local", "reliable", 2)

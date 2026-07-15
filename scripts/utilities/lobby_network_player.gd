@@ -2,7 +2,7 @@ class_name PlayerCard extends Control
 
 @export var name_label: Label
 
-#todo: Implement some sort of profile system and show it accordingly
+# NEXT: Implement some sort of profile system and show it accordingly
 
 func _ready() -> void:
 	while !Global.main.player_datas.has(name.to_int()):

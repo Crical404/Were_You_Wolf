@@ -102,5 +102,3 @@ func set_host_ip(address: String) -> void:
 
 func _on_show_hide_btn_toggled(toggled_on: bool) -> void:
 	host_ip_address_label.visible = toggled_on
-
-# todo: make a custom node that will make it's parent button to have feedback animations

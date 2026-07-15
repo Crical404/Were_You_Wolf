@@ -110,6 +110,7 @@ func on_game_started() -> void:
 func stop_broadcasting() -> void:
 	host_in_lobby = false
 	Global.game_started.disconnect(on_game_started)
+	udp_packet_peer.close()
 
 ## To stop searching for server 
 func stop_searching_server() -> void:
